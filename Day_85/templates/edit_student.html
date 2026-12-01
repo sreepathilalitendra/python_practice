@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Edit Student Details</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="text" name="name"
+                   value="{{ student.name }}" required>
+
+            <input type="email" name="email"
+                   value="{{ student.email }}" required>
+
+            <input type="text" name="course"
+                   value="{{ student.course }}" required>
+
+            <input type="number" name="marks"
+                   value="{{ student.marks }}"
+                   min="0" max="100" step="0.01" required>
+
+            <button type="submit">Update Student</button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
